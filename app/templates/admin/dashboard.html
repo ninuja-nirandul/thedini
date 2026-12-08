@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard-grid">
+    <div class="stat-card navy-card">
+        <div class="stat-value">{{ total_assignments }}</div>
+        <div class="stat-label">Active assignments</div>
+    </div>
+    <div class="stat-card mint-card">
+        <div class="stat-value">{{ total_students }}</div>
+        <div class="stat-label">Students</div>
+    </div>
+    <div class="stat-card dark-mint-card">
+        <div class="stat-value">{{ total_lecturers }}</div>
+        <div class="stat-label">Lecturers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ submitted }}</div>
+        <div class="stat-label">Submissions</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ pending }}</div>
+        <div class="stat-label">Awaiting marking</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ marked }}</div>
+        <div class="stat-label">Marked</div>
+    </div>
+    <div class="stat-card late-card">
+        <div class="stat-value">{{ late }}</div>
+        <div class="stat-label">Late submissions</div>
+    </div>
+</div>
+
+<div class="section-header">
+    <h2>Recent Activity</h2>
+    <a href="{{ url_for('admin.submissions') }}" class="btn-view">View all</a>
+</div>
+
+<div class="activity-list">
+    {% if recent_submissions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Assignment</th>
+                <th>Student</th>
+                <th>Submission Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sub in recent_submissions %}
+            <tr class="{% if sub.is_late %}late-row{% endif %}">
+                <td>{{ sub.title }}</td>
+                <td>{{ sub.full_name }}</td>
+                <td>{{ sub.submission_date_text }}</td>
+                <td>{{ 'Late' if sub.is_late else 'On time' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No submissions recorded yet.</p>
+    {% endif %}
+</div>
+
+<div class="section-header" style="margin-top: 2rem;">
+    <h2>Administration</h2>
+</div>
+<div class="cards-grid">
+    <div class="card course-card">
+        <h3>Courses</h3>
+        <p>{{ total_courses }} courses defined</p>
+        <a href="{{ url_for('admin.courses') }}" class="btn-view">Manage courses</a>
+    </div>
+    <div class="card course-card">
+        <h3>Batches</h3>
+        <p>{{ total_batches }} batches defined</p>
+        <a href="{{ url_for('admin.batches') }}" class="btn-view">Manage batches</a>
+    </div>
+    <div class="card course-card">
+        <h3>Lecturers</h3>
+        <p>{{ total_lecturers }} lecturers registered</p>
+        <a href="{{ url_for('admin.lecturers') }}" class="btn-view">Manage lecturers</a>
+    </div>
+    <div class="card course-card">
+        <h3>Students</h3>
+        <p>{{ total_students }} students registered</p>
+        <a href="{{ url_for('admin.students') }}" class="btn-view">Manage students</a>
+    </div>
+    <div class="card assignment-card">
+        <h3>Assignments</h3>
+        <p>{{ total_assignments }} active assignments</p>
+        <a href="{{ url_for('admin.assignments') }}" class="btn-view">Manage assignments</a>
+    </div>
+    <div class="card assignment-card">
+        <h3>Reports</h3>
+        <p>{{ marked }} marked records available</p>
+        <a href="{{ url_for('admin.reports') }}" class="btn-view">View reports</a>
+    </div>
+</div>
+{% endblock %}

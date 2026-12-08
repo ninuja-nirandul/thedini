@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Reports</h2>
+    <div>
+        <a href="{{ url_for('admin.export_report', report_type='course') }}" class="btn-download">Export course CSV</a>
+        <a href="{{ url_for('admin.export_report', report_type='student') }}" class="btn-download">Export student CSV</a>
+    </div>
+</div>
+
+<p>{{ total_marks }} marked submission{{ '' if total_marks == 1 else 's' }} recorded.</p>
+
+<div class="section-header"><h2>By Course</h2></div>
+{% if by_course %}
+<div class="reports-grid">
+    {% for key, group in by_course.items() %}
+    <div class="card report-card">
+        <h3>{{ group.course }}</h3>
+        <p>{{ group.rows|length }} marked submission{{ '' if group.rows|length == 1 else 's' }}</p>
+        <ul>
+            {% for row in group.rows %}
+            <li>{{ row.assignment_title }}: {{ row.marks }}/{{ row.max_marks }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">No course marks available yet.</p>
+{% endif %}
+
+<div class="section-header"><h2>By Student</h2></div>
+{% if by_student %}
+<table>
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Marked submissions</th>
+            <th>Latest mark</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for key, group in by_student.items() %}
+        <tr>
+            <td>{{ group.student }}</td>
+            <td>{{ group.rows|length }}</td>
+            <td>{{ group.rows[0].marks }}/{{ group.rows[0].max_marks }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No student marks available yet.</p>
+{% endif %}
+{% endblock %}

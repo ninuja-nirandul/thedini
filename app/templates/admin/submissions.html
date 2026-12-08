@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}All Submissions{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>All Submissions</h2>
+</div>
+
+<form method="GET" class="filter-form">
+    {{ form.hidden_tag() }}
+    <div class="filter-row">
+        <div class="form-group">
+            {{ form.student_id.label }}
+            {{ form.student_id(class="form-input", value=request.args.get('student_id', '')) }}
+        </div>
+        <div class="form-group">
+            {{ form.course_code.label }}
+            {{ form.course_code(class="form-input", value=request.args.get('course_code', '')) }}
+        </div>
+        <div class="form-group">
+            {{ form.submission_date.label }}
+            {{ form.submission_date(class="form-input", value=request.args.get('submission_date', '')) }}
+        </div>
+        <div class="form-group">
+            {{ form.marking_status.label }}
+            {{ form.marking_status(class="form-select") }}
+        </div>
+        <div class="form-group">
+            {{ form.overdue.label }}
+            {{ form.overdue(class="form-select") }}
+        </div>
+        <button type="submit" class="btn-submit">Search</button>
+    </div>
+</form>
+
+{% if submissions %}
+<table>
+    <thead>
+        <tr>
+            <th>Assignment</th>
+            <th>Course</th>
+            <th>Student</th>
+            <th>Student ID</th>
+            <th>Submitted</th>
+            <th>Version</th>
+            <th>Marks</th>
+            <th>Status</th>
+            <th>File</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sub in submissions %}
+        <tr class="{% if sub.is_late %}late-row{% endif %}">
+            <td>{{ sub.title }}</td>
+            <td>{{ sub.course_code }}</td>
+            <td>{{ sub.full_name }}</td>
+            <td>{{ sub.student_id }}</td>
+            <td>{{ sub.submission_date_text }}</td>
+            <td>{{ sub.version }}</td>
+            <td>{{ sub.current_marks if sub.current_marks is not none else '—' }}</td>
+            <td>{{ 'Late' if sub.is_late else 'On time' }}</td>
+            <td><a href="{{ url_for('admin.download_file', filename=sub.file_path) }}" class="btn-download">Download</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No submissions match the selected filters.</p>
+{% endif %}
+{% endblock %}

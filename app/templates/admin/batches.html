@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Manage Batches{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Manage Batches</h2>
+    <a href="{{ url_for('admin.add_batch') }}" class="btn-add">Add Batch</a>
+</div>
+
+{% if batches %}
+<table>
+    <thead>
+        <tr>
+            <th>Batch Name</th>
+            <th>Description</th>
+            <th>Years</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for batch in batches %}
+        <tr>
+            <td>{{ batch.batch_name }}</td>
+            <td>{{ batch.description or '—' }}</td>
+            <td>{{ batch.start_year }} - {{ batch.end_year }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_batch', batch_id=batch.id) }}" class="btn-edit">Edit</a>
+                <form action="{{ url_for('admin.delete_batch', batch_id=batch.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn-delete" onclick="return confirm('Are you sure you want to delete this batch?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No batches found. <a href="{{ url_for('admin.add_batch') }}">Add a batch</a>.</p>
+{% endif %}
+{% endblock %}

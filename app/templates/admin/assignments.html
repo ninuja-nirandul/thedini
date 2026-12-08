@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Manage Assignments{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Manage Assignments</h2>
+    <a href="{{ url_for('admin.add_assignment') }}" class="btn-add">Add Assignment</a>
+</div>
+
+<form method="GET" class="filter-form">
+    {{ form.hidden_tag() }}
+    <div class="filter-row">
+        <div class="form-group">
+            {{ form.assignment_title.label }}
+            {{ form.assignment_title(class="form-input", value=request.args.get('assignment_title', '')) }}
+        </div>
+        <div class="form-group">
+            {{ form.course.label }}
+            {{ form.course(class="form-select", value=request.args.get('course', '')) }}
+        </div>
+        <div class="form-group">
+            {{ form.batch.label }}
+            {{ form.batch(class="form-select", value=request.args.get('batch', '')) }}
+        </div>
+        <button type="submit" class="btn-submit">Search</button>
+    </div>
+</form>
+
+{% if assignments %}
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Course</th>
+            <th>Batch</th>
+            <th>Lecturer</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Submissions</th>
+            <th>Pending</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in assignments %}
+        <tr>
+            <td>{{ a.title }}</td>
+            <td>{{ a.course_code }} - {{ a.course_name }}</td>
+            <td>{{ a.batch_name or 'All batches' }}</td>
+            <td>{{ a.lecturer_name }}</td>
+            <td>{{ a.deadline }}</td>
+            <td><span class="status-{{ a.status }}">{{ a.status }}</span></td>
+            <td>{{ a.total_submissions }}</td>
+            <td>{{ a.pending_count }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_assignment', assignment_id=a.id) }}" class="btn-edit">Edit</a>
+                <form action="{{ url_for('admin.deactivate_assignment', assignment_id=a.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn-deactivate">{{ 'Reactivate' if a.status == 'inactive' else 'Deactivate' }}</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No assignments found. <a href="{{ url_for('admin.add_assignment') }}">Add an assignment</a>.</p>
+{% endif %}
+{% endblock %}

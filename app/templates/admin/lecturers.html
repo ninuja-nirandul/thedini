@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Manage Lecturers{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Manage Lecturers</h2>
+    <div>
+        <a href="{{ url_for('admin.add_lecturer') }}" class="btn-add">Add Lecturer</a>
+        <a href="{{ url_for('admin.assign_lecturer') }}" class="btn-view">Assign Course</a>
+    </div>
+</div>
+
+<form method="GET" class="filter-form">
+    <div class="filter-row">
+        <div class="form-group">
+            <label for="lecturer_id">Lecturer ID</label>
+            <input id="lecturer_id" name="lecturer_id" class="form-input" value="{{ request.args.get('lecturer_id', '') }}">
+        </div>
+        <div class="form-group">
+            <label for="lecturer_name">Lecturer Name</label>
+            <input id="lecturer_name" name="lecturer_name" class="form-input" value="{{ request.args.get('lecturer_name', '') }}">
+        </div>
+        <button type="submit" class="btn-submit">Search</button>
+    </div>
+</form>
+
+{% if lecturers %}
+<table>
+    <thead>
+        <tr>
+            <th>Lecturer ID</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lecturer in lecturers %}
+        <tr>
+            <td>{{ lecturer.lecturer_id }}</td>
+            <td>{{ lecturer.full_name }}</td>
+            <td>{{ lecturer.user.username if lecturer.user else '—' }}</td>
+            <td>{{ lecturer.user.email if lecturer.user else '—' }}</td>
+            <td>{{ lecturer.department or '—' }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_lecturer', lecturer_id=lecturer.id) }}" class="btn-edit">Edit</a>
+                <form action="{{ url_for('admin.delete_lecturer', lecturer_id=lecturer.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn-delete" onclick="return confirm('Delete this lecturer?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No lecturers found.</p>
+{% endif %}
+{% endblock %}
