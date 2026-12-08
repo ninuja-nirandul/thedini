@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}My Assignments{% endblock %}
+{% block content %}
+<div class="lecturer-assignments">
+    <div class="page-header">
+        <h2>My Assignments</h2>
+        <a href="{{ url_for('lecturer.create_assignment') }}" class="btn-add">New assignment</a>
+    </div>
+
+    <form method="GET" class="filter-form">
+        {{ form.hidden_tag() }}
+        <div class="filter-row">
+            <div class="form-group">
+                {{ form.assignment_title.label }}
+                {{ form.assignment_title(class="form-input", value=request.args.get('assignment_title', '')) }}
+            </div>
+            <div class="form-group">
+                {{ form.course.label }}
+                {{ form.course(class="form-select") }}
+            </div>
+            <div class="form-group">
+                {{ form.batch.label }}
+                {{ form.batch(class="form-select") }}
+            </div>
+            <div class="form-group">
+                {{ form.marking_status.label }}
+                {{ form.marking_status(class="form-select") }}
+            </div>
+            <button type="submit" class="btn-submit">Search</button>
+        </div>
+    </form>
+
+    {% if assignments %}
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Course</th>
+                <th>Batch</th>
+                <th>Deadline</th>
+                <th>Submissions</th>
+                <th>Marking Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in assignments %}
+            <tr>
+                <td>{{ a.title }}</td>
+                <td>{{ a.course_code }} - {{ a.course_name }}</td>
+                <td>{{ a.batch_name or 'All batches' }}</td>
+                <td>{{ a.deadline }}</td>
+                <td>{{ a.total_submissions }}</td>
+                <td>
+                    {% if a.marked_count == 0 %}<span class="status-pending">Pending</span>
+                    {% elif a.marked_count < a.total_submissions %}<span class="status-partial">Partial</span>
+                    {% else %}<span class="status-complete">Complete</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('lecturer.submissions', assignment_id=a.id) }}" class="btn-view">Submissions</a>
+                    <a href="{{ url_for('lecturer.edit_assignment', assignment_id=a.id) }}" class="btn-edit">Edit</a>
+                    <a href="{{ url_for('lecturer.export_marks', assignment_id=a.id) }}" class="btn-download">CSV</a>
+                    <form action="{{ url_for('lecturer.deactivate_assignment', assignment_id=a.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn-deactivate">{{ 'Activate' if a.status == 'inactive' else 'Deactivate' }}</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No assignments match the selected filters.</p>
+    {% endif %}
+</div>
+{% endblock %}

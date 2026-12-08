@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Submissions{% endblock %}
+{% block content %}
+<div class="submissions-view">
+    <div class="page-header">
+        <div>
+            <h2>Submissions for {{ assignment.title }}</h2>
+            <p>Course: {{ assignment.course_code }} - {{ assignment.course_name }}</p>
+            <p>Pending marking: {{ pending_count }} | Completed: {{ completed_count }}</p>
+        </div>
+        <a href="{{ url_for('lecturer.export_marks', assignment_id=assignment.id) }}" class="btn-download">Export marksheet</a>
+    </div>
+
+    <form method="GET" class="filter-form">
+        {{ form.hidden_tag() }}
+        <div class="filter-row">
+            <div class="form-group">
+                {{ form.student_id.label }}
+                {{ form.student_id(class="form-input", value=request.args.get('student_id', '')) }}
+            </div>
+            <div class="form-group">
+                {{ form.course_code.label }}
+                {{ form.course_code(class="form-input", value=request.args.get('course_code', '')) }}
+            </div>
+            <div class="form-group">
+                {{ form.submission_date.label }}
+                {{ form.submission_date(class="form-input", value=request.args.get('submission_date', '')) }}
+            </div>
+            <div class="form-group">
+                {{ form.marking_status.label }}
+                {{ form.marking_status(class="form-select") }}
+            </div>
+            <div class="form-group">
+                {{ form.overdue.label }}
+                {{ form.overdue(class="form-select") }}
+            </div>
+            <button type="submit" class="btn-submit">Search</button>
+        </div>
+    </form>
+
+    {% if submissions_list %}
+    <div class="submissions-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Student ID</th>
+                    <th>Submission Date</th>
+                    <th>Version</th>
+                    <th>Status</th>
+                    <th>Marks</th>
+                    <th>Feedback</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in submissions_list %}
+                <tr class="{% if s.is_late %}late-row{% endif %}">
+                    <td>{{ s.full_name }}</td>
+                    <td>{{ s.student_id }}</td>
+                    <td>{{ s.submission_date_text }}</td>
+                    <td>{{ s.version }}</td>
+                    <td>{{ 'Late' if s.is_late else 'On time' }}</td>
+                    <td>{{ s.current_marks if s.current_marks is not none else '—' }}</td>
+                    <td>{{ s.current_feedback or '—' }}</td>
+                    <td>
+                        <a href="{{ url_for('lecturer.enter_marks', assignment_id=assignment.id, submission_id=s.id) }}" class="btn-edit">
+                            {{ 'Edit marks' if s.mark else 'Enter marks' }}
+                        </a>
+                        <a href="{{ url_for('lecturer.download_file', filename=s.file_path) }}" class="btn-download">Download</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">No submissions match the selected filters.</p>
+    {% endif %}
+
+    <div class="back-link">
+        <a href="{{ url_for('lecturer.assignments') }}" class="btn-back">Back to assignments</a>
+    </div>
+</div>
+{% endblock %}

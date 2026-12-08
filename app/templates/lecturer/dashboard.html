@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Lecturer Dashboard{% endblock %}
+{% block content %}
+<div class="lecturer-dashboard">
+    <div class="lecturer-info">
+        <h2>Welcome, {{ lecturer_full_name }}</h2>
+        <p>Lecturer ID: {{ lecturer_id }}</p>
+    </div>
+
+    <div class="stat-cards">
+        <div class="stat-card navy-card">
+            <div class="stat-value">{{ total_courses }}</div>
+            <div class="stat-label">Assigned courses</div>
+        </div>
+        <div class="stat-card mint-card">
+            <div class="stat-value">{{ assignments|length }}</div>
+            <div class="stat-label">Total assignments</div>
+        </div>
+        <div class="stat-card dark-mint-card">
+            <div class="stat-value">{{ pending_marking }}</div>
+            <div class="stat-label">Pending marking</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ completed_marking }}</div>
+            <div class="stat-label">Completed marking</div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>My Assignments</h2>
+        <a href="{{ url_for('lecturer.create_assignment') }}" class="btn-add">New assignment</a>
+    </div>
+
+    <div class="assignments-list">
+        {% for a in assignments %}
+        <div class="assignment-item">
+            <div class="assignment-info">
+                <h3>{{ a.title }}</h3>
+                <p>Course: {{ a.course_code }} - {{ a.course_name }}</p>
+                <p>Batch: {{ a.batch_name or 'All batches' }}</p>
+                <p>Deadline: {{ a.deadline }}</p>
+            </div>
+            <div class="assignment-stats">
+                <p>Total submissions: {{ a.total_submissions }}</p>
+                <p>Marked: {{ a.marked_count }}</p>
+                {% if a.pending_count > 0 %}
+                <span class="late-badge">Pending: {{ a.pending_count }}</span>
+                {% else %}
+                <span class="status-complete">Up to date</span>
+                {% endif %}
+            </div>
+            <div class="assignment-actions">
+                <a href="{{ url_for('lecturer.submissions', assignment_id=a.id) }}" class="btn-view">View submissions</a>
+                <a href="{{ url_for('lecturer.edit_assignment', assignment_id=a.id) }}" class="btn-edit">Edit</a>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty-state">No assignments found. <a href="{{ url_for('lecturer.create_assignment') }}">Create one</a>.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My Courses{% endblock %}
+{% block content %}
+<div class="lecturer-courses">
+    <div class="page-header">
+        <h2>My Courses</h2>
+        <a href="{{ url_for('lecturer.assignments') }}" class="btn-view">My assignments</a>
+    </div>
+    <p>You are assigned to {{ total_courses }} course{{ '' if total_courses == 1 else 's' }}.</p>
+    {% if courses %}
+    <ul class="courses-list">
+        {% for c in courses %}
+        <li class="course-item">
+            <a href="{{ url_for('lecturer.assignments') }}" class="course-link">
+                {{ c.course_code }} - {{ c.course_name }}
+            </a>
+            <span>{{ c.lecturer_name }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-state">No courses assigned. Ask an administrator to assign you to a course.</p>
+    {% endif %}
+</div>
+{% endblock %}

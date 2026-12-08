@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Enter Marks{% endblock %}
+{% block content %}
+<div class="enter-marks">
+    <div class="page-header">
+        <div>
+            <h2>Enter Marks &amp; Feedback</h2>
+            <p>Assignment: {{ assignment.title }}</p>
+            <p>Student: {{ submission.full_name }} ({{ submission.student_id }})</p>
+        </div>
+    </div>
+
+    <form method="POST" class="edit-form">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.marks.label }}
+            {{ form.marks(class="form-input") }}
+            <small>Maximum: {{ assignment.max_marks }}</small>
+            {% for error in form.marks.errors %}
+            <p class="field-error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.feedback.label }}
+            {{ form.feedback(class="form-textarea", rows=4) }}
+            {% for error in form.feedback.errors %}
+            <p class="field-error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="btn-submit">{{ 'Update' if existing_mark else 'Save' }} marks and feedback</button>
+    </form>
+
+    {% if existing_mark %}
+    <div class="existing-mark">
+        <p>Previous mark: {{ existing_mark.marks }} / {{ existing_mark.max_marks }}</p>
+        {% if existing_mark.feedback %}
+        <p>Previous feedback: {{ existing_mark.feedback }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="back-link">
+        <a href="{{ url_for('lecturer.submissions', assignment_id=assignment.id) }}" class="btn-back">Back to submissions</a>
+    </div>
+</div>
+{% endblock %}
