@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="student-dashboard">
+    <div class="student-info">
+        <h2>Welcome, {{ student.full_name }}</h2>
+        <p>Student ID: {{ student.student_id }}</p>
+        {% if student.batch %}<p>Batch: {{ student.batch }}</p>{% endif %}
+    </div>
+
+    <div class="deadlines-section">
+        <div class="section-header">
+            <h2>Assignments &amp; Deadlines</h2>
+            <a href="{{ url_for('student.courses') }}" class="btn-view">View all courses</a>
+        </div>
+        <div class="deadlines-list">
+            {% for assignment in assignments %}
+            <div class="assignment-item {% if assignment.remaining == 'Overdue' %}overdue{% endif %}">
+                <div class="assignment-info">
+                    <h3>{{ assignment.assignment_title }}</h3>
+                    <p>Course: {{ assignment.course_code }} - {{ assignment.course_name }}</p>
+                    <p>Deadline: {{ assignment.deadline }}</p>
+                </div>
+                <div class="deadline-info">
+                    <p class="{% if assignment.remaining == 'Overdue' %}deadline-overdue{% else %}deadline-active{% endif %}"
+                       data-deadline="{{ assignment.deadline_dt.isoformat() if assignment.deadline_dt else '' }}"
+                       data-countdown>
+                        {{ assignment.remaining }}
+                    </p>
+                    <p>{{ 'Submitted' if assignment.has_submitted else 'Not submitted' }}</p>
+                    <a href="{{ url_for('student.submit_assignment', assignment_id=assignment.id) }}" class="btn-submit">
+                        {{ 'Resubmit' if assignment.has_submitted else 'Submit' }}
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty-state">No active assignments for your batch.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="submission-history-section">
+        <div class="section-header">
+            <h2>Submission History</h2>
+            <a href="{{ url_for('student.marks') }}" class="btn-view">View marks</a>
+        </div>
+        <div class="submissions-list">
+            {% for submission in submissions %}
+            <div class="submission-item">
+                <div class="submission-info">
+                    <p><strong>{{ submission.assignment_title }}</strong></p>
+                    <p>{{ submission.course_code }} - Submitted: {{ submission.submission_date_text }} (v{{ submission.version }})</p>
+                    {% if submission.current_marks is not none %}
+                    <p>Marks: {{ submission.current_marks }} / 100</p>
+                    {% endif %}
+                    {% if submission.current_feedback %}
+                    <p>Feedback: {{ submission.current_feedback }}</p>
+                    {% endif %}
+                </div>
+                <div class="submission-actions">
+                    <a href="{{ url_for('student.download_file', filename=submission.file_path) }}" class="btn-download">Download</a>
+                    <a href="{{ url_for('student.submit_assignment', assignment_id=submission.assignment_id) }}" class="btn-edit">Resubmit</a>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty-state">No submissions found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

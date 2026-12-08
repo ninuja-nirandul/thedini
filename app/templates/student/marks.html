@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}My Marks{% endblock %}
+{% block content %}
+<div class="student-marks">
+    <div class="page-header">
+        <h2>My Marks &amp; Feedback</h2>
+        <a href="{{ url_for('student.dashboard') }}" class="btn-back">Back to dashboard</a>
+    </div>
+
+    {% if marks_list %}
+    <div class="marks-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Assignment</th>
+                    <th>Course</th>
+                    <th>Marks</th>
+                    <th>Max Marks</th>
+                    <th>Feedback</th>
+                    <th>Date Marked</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in marks_list %}
+                <tr>
+                    <td>{{ m.assignment_title }}</td>
+                    <td>{{ m.course_code }} - {{ m.course_name }}</td>
+                    <td>{{ m.marks }}</td>
+                    <td>{{ m.max_marks }}</td>
+                    <td>{{ m.feedback or '—' }}</td>
+                    <td>{{ m.marked_at_text }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">No marks or feedback available yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

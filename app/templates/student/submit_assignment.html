@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Submit Assignment{% endblock %}
+{% block content %}
+<div class="submit-assignment">
+    <div class="page-header">
+        <div>
+            <h2>Submit Assignment</h2>
+            <p>Assignment: {{ assignment.title }}</p>
+            <p>Course: {{ assignment.course_code }} - {{ assignment.course_name }}</p>
+            <p>Deadline: {{ assignment.deadline }}</p>
+            <p>Allowed types: {{ assignment.file_types }}</p>
+            <p>Maximum size: {{ assignment.max_file_size }} MB</p>
+        </div>
+    </div>
+
+    {% if assignment.is_overdue %}
+    <div class="flash-message warning">The deadline has passed. This upload will be marked as late.</div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="edit-form">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.file.label }}
+            {{ form.file(class="form-input") }}
+            {% for error in form.file.errors %}
+            <p class="field-error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="btn-submit">Upload submission</button>
+    </form>
+
+    {% if existing %}
+    <div class="existing-submission">
+        <h3>Previous submission</h3>
+        <p>Version: {{ existing.version }}</p>
+        <p>Submitted: {{ existing.submission_date_text }}</p>
+        {% if existing.is_late %}<p class="late-warning">This version was submitted late.</p>{% endif %}
+        <a href="{{ url_for('student.download_file', filename=existing.file_path) }}" class="btn-download">Download previous version</a>
+    </div>
+    {% endif %}
+
+    <div class="back-link">
+        <a href="{{ url_for('student.dashboard') }}" class="btn-back">Back to dashboard</a>
+    </div>
+</div>
+{% endblock %}

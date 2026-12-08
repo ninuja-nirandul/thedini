@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}My Courses{% endblock %}
+{% block content %}
+<div class="student-courses">
+    <div class="page-header">
+        <h2>My Courses</h2>
+        <a href="{{ url_for('student.dashboard') }}" class="btn-back">Back to dashboard</a>
+    </div>
+
+    {% if assignments %}
+    <div class="assignments-grid">
+        {% for assignment in assignments %}
+        <div class="assignment-card">
+            <div class="assignment-header">
+                <h3>{{ assignment.course_code }} - {{ assignment.course_name }}</h3>
+                <span class="badge {% if assignment.status == 'active' %}badge-active{% else %}badge-inactive{% endif %}">
+                    {{ assignment.status }}
+                </span>
+            </div>
+            <div class="assignment-deadline">
+                <p>Assignment: {{ assignment.title }}</p>
+                <p>Deadline: {{ assignment.deadline }}</p>
+                <p>Submissions: {{ assignment.my_submission_count }}</p>
+            </div>
+            <div class="assignment-actions">
+                <a href="{{ url_for('student.submit_assignment', assignment_id=assignment.id) }}" class="btn-submit">
+                    {{ 'Resubmit' if assignment.my_submission_count else 'Submit assignment' }}
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No assignments available.</p>
+    {% endif %}
+</div>
+{% endblock %}
