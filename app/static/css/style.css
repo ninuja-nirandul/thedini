@@ -1,0 +1,812 @@
+/* ==========================================================================
+   NCoET Kuliyapitiya IT Faculty - Student Practicum & Assignment Repository
+   Design system
+
+   Palette:
+     Navy       #142D4E
+     Mint       #DDF5ED
+     Dark mint  #167D70
+     White      #FFFFFF
+     Background #F5F8F7
+     Text       #263445
+     Muted      #738096
+   ========================================================================== */
+
+:root {
+    --navy: #142D4E;
+    --navy-soft: #21456f;
+    --mint: #DDF5ED;
+    --dark-mint: #167D70;
+    --dark-mint-hover: #116356;
+    --white: #FFFFFF;
+    --bg: #F5F8F7;
+    --text: #263445;
+    --muted: #738096;
+    --border: #DCE4E1;
+    --danger: #B3261E;
+    --danger-bg: #FCE8E6;
+    --warning: #8A5A00;
+    --warning-bg: #FFF3D6;
+    --success-bg: #E4F6EE;
+    --shadow: 0 1px 2px rgba(20, 45, 78, 0.06), 0 1px 3px rgba(20, 45, 78, 0.04);
+    --radius: 6px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    color: var(--navy);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+
+p {
+    margin: 0 0 0.5rem;
+}
+
+a {
+    color: var(--dark-mint);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--dark-mint-hover);
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Top navigation
+   -------------------------------------------------------------------------- */
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    min-height: 60px;
+}
+
+.main-nav .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--white);
+}
+
+.main-nav .logo a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+.main-nav .logo a:hover {
+    color: var(--mint);
+    text-decoration: none;
+}
+
+.main-nav .logo::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 0.6rem;
+    background: var(--dark-mint);
+    border-radius: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.nav-links a {
+    color: var(--mint);
+    font-weight: 500;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius);
+}
+
+.nav-links a:hover {
+    background: rgba(221, 245, 237, 0.12);
+    color: var(--white);
+    text-decoration: none;
+}
+
+.welcome-message {
+    color: var(--white);
+    font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem 3rem;
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Flash messages
+   -------------------------------------------------------------------------- */
+.flash-message {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--muted);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--text);
+}
+
+.flash-message.success { border-left-color: var(--dark-mint); background: var(--success-bg); }
+.flash-message.danger  { border-left-color: var(--danger);   background: var(--danger-bg); color: var(--danger); }
+.flash-message.warning { border-left-color: #C88A00;         background: var(--warning-bg); color: var(--warning); }
+.flash-message.info    { border-left-color: var(--navy); }
+
+/* --------------------------------------------------------------------------
+   Authentication
+   -------------------------------------------------------------------------- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 0;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--dark-mint);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+}
+
+.auth-box h2 {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.auth-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.auth-link {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--navy);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--dark-mint);
+    box-shadow: 0 0 0 3px rgba(22, 125, 112, 0.12);
+}
+
+.form-textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.file-hint {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn-submit,
+.btn-add,
+.btn-view,
+.btn-edit,
+.btn-download,
+.btn-back,
+.btn-deactivate,
+.btn-delete {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-submit,
+.btn-add {
+    background: var(--dark-mint);
+    color: var(--white);
+    border-color: var(--dark-mint);
+}
+
+.btn-submit:hover,
+.btn-add:hover {
+    background: var(--dark-mint-hover);
+    border-color: var(--dark-mint-hover);
+    color: var(--white);
+    text-decoration: none;
+}
+
+.btn-view,
+.btn-edit,
+.btn-download,
+.btn-back {
+    background: var(--white);
+    color: var(--dark-mint);
+    border-color: var(--border);
+}
+
+.btn-view:hover,
+.btn-edit:hover,
+.btn-download:hover,
+.btn-back:hover {
+    background: var(--mint);
+    border-color: var(--dark-mint);
+    color: var(--dark-mint-hover);
+    text-decoration: none;
+}
+
+.btn-deactivate {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-color: #E8C87A;
+}
+
+.btn-deactivate:hover {
+    background: #FBE3A9;
+    text-decoration: none;
+}
+
+.btn-delete {
+    background: var(--white);
+    color: var(--danger);
+    border-color: #E4B6B2;
+}
+
+.btn-delete:hover {
+    background: var(--danger-bg);
+    text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Page headers & section headers
+   -------------------------------------------------------------------------- */
+.page-header,
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.page-header {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.section-header {
+    margin-top: 1.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--mint);
+}
+
+/* --------------------------------------------------------------------------
+   Cards & statistics
+   -------------------------------------------------------------------------- */
+.dashboard-grid,
+.stat-cards,
+.cards-grid,
+.assignments-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.dashboard-grid,
+.stat-cards {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    margin-bottom: 1.5rem;
+}
+
+.cards-grid,
+.assignments-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.stat-card,
+.card,
+.assignment-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1rem 1.15rem;
+}
+
+.stat-card {
+    border-top: 3px solid var(--border);
+}
+
+.stat-card.navy-card { border-top-color: var(--navy); }
+.stat-card.mint-card { border-top-color: var(--dark-mint); }
+.stat-card.dark-mint-card { border-top-color: var(--navy-soft); }
+.stat-card.late-card { border-top-color: var(--danger); }
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+}
+
+.stat-label {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.card h3,
+.assignment-card h3 {
+    margin-bottom: 0.4rem;
+}
+
+.card p,
+.assignment-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.card .btn-view,
+.assignment-card .btn-submit,
+.assignment-card .btn-view {
+    margin-top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: 0.9rem;
+}
+
+thead th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+    font-weight: 600;
+    padding: 0.7rem 0.8rem;
+    white-space: nowrap;
+}
+
+tbody td {
+    padding: 0.65rem 0.8rem;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background: #FAFCFB;
+}
+
+tbody tr:hover {
+    background: var(--mint);
+}
+
+tbody tr.late-row td:first-child {
+    border-left: 3px solid var(--danger);
+}
+
+/* --------------------------------------------------------------------------
+   Lists and assignment items
+   -------------------------------------------------------------------------- */
+.assignments-list,
+.deadlines-list,
+.submissions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.assignment-item,
+.submission-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--dark-mint);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.85rem 1rem;
+}
+
+.assignment-item.overdue {
+    border-left-color: var(--danger);
+}
+
+.assignment-info p,
+.assignment-deadline p,
+.assignment-stats p,
+.submission-info p {
+    margin: 0.15rem 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.assignment-info h3 {
+    margin-bottom: 0.25rem;
+}
+
+.assignment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.assignment-actions,
+.submission-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.deadline-info,
+.assignment-stats {
+    text-align: right;
+}
+
+.deadline-warning,
+.late-warning {
+    color: var(--danger);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Status badges
+   -------------------------------------------------------------------------- */
+.badge,
+.late-badge,
+.status-pending,
+.status-partial,
+.status-complete {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-active,
+.status-complete {
+    background: var(--success-bg);
+    color: var(--dark-mint);
+}
+
+.badge-inactive,
+.status-pending {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.status-partial {
+    background: #E7EEF7;
+    color: var(--navy-soft);
+}
+
+.late-badge {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+/* --------------------------------------------------------------------------
+   Role dashboards and detail pages
+   -------------------------------------------------------------------------- */
+.student-info,
+.lecturer-info {
+    margin-bottom: 1.25rem;
+}
+
+.student-info p,
+.lecturer-info p {
+    color: var(--muted);
+}
+
+.courses-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.course-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+}
+
+.course-item span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.course-link {
+    font-weight: 600;
+}
+
+.existing-submission,
+.existing-mark {
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+    background: var(--mint);
+    border: 1px solid var(--dark-mint);
+    border-radius: var(--radius);
+}
+
+.existing-submission p,
+.existing-mark p {
+    margin: 0.2rem 0;
+}
+
+.back-link {
+    margin-top: 1.25rem;
+}
+
+.marks-table,
+.submissions-table,
+.activity-list {
+    overflow-x: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Forms, filters and reports
+   -------------------------------------------------------------------------- */
+.form-page,
+.edit-form {
+    max-width: 620px;
+}
+
+.filter-form {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.filter-row .form-group {
+    margin-bottom: 0;
+}
+
+.field-error {
+    margin-top: 0.25rem;
+    color: var(--danger);
+    font-size: 0.85rem;
+}
+
+.empty-state {
+    padding: 1rem;
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.reports-grid ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.deadline-active {
+    color: var(--dark-mint);
+    font-weight: 600;
+}
+
+.deadline-overdue {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.status-active {
+    color: var(--dark-mint);
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: var(--warning);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.75rem 1rem;
+    }
+
+    .nav-links {
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    .dashboard-grid,
+    .stat-cards,
+    .cards-grid,
+    .assignments-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .assignment-item,
+    .submission-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .deadline-info,
+    .assignment-stats {
+        text-align: left;
+    }
+
+    .auth-box {
+        padding: 1.5rem;
+    }
+
+    table {
+        font-size: 0.85rem;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.5rem 0.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-grid,
+    .stat-cards,
+    .cards-grid,
+    .assignments-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header,
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
